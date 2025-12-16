@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Entity, Column, PrimaryGeneratedColumn, Index } from 'typeorm';
 
 export enum PizzaFlavor {
@@ -10,13 +11,16 @@ export enum PizzaFlavor {
 
 @Entity()
 export class Pizza {
+  @ApiProperty()
   @PrimaryGeneratedColumn()
   id: number;
 
+  @ApiProperty()
   @Column({ length: 100 })
   @Index({ unique: true })
   name: string;
 
+  @ApiProperty()
   @Column({
     type: 'enum',
     enum: PizzaFlavor,
@@ -24,12 +28,17 @@ export class Pizza {
   })
   flavor: PizzaFlavor;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
+  created: Date;
+
+  @Column({ default:false })
+  speciality: boolean;
+
+  @ApiProperty()
+  @Column()
   price: number;
 
-  @Column({ type: 'text', nullable: true })
-  description: string;
-
-  @Column({ default: true })
-  available: boolean;
+  @ApiProperty()
+  @Column({ nullable: true })
+  end?: Date;
 }
